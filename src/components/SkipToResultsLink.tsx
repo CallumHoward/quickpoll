@@ -13,7 +13,7 @@ export function SkipToResultsLink({ onSkip }: Props) {
     <button
       type="button"
       onClick={onSkip}
-      className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground focus-visible:outline-2"
+      className="cursor-pointer self-start text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground focus-visible:outline-2"
     >
       Skip to results
     </button>
