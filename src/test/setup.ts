@@ -1,3 +1,8 @@
+import { expect } from "vitest";
+import * as matchers from "@testing-library/jest-dom/matchers";
+
+expect.extend(matchers);
+
 /**
  * Vitest global setup — replaces Node's stub WebStorage with a real
  * in-memory implementation so tests can call localStorage.clear() etc.
