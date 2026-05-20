@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
 
 type Props = { onSkip: () => void };
 
@@ -10,12 +11,12 @@ export function SkipToResultsLink({ onSkip }: Props) {
   }, []);
   if (!show) return null;
   return (
-    <button
-      type="button"
+    <Button
+      variant="link"
       onClick={onSkip}
-      className="cursor-pointer self-start text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground focus-visible:outline-2"
+      className="self-start px-0 text-muted-foreground underline hover:text-foreground hover:no-underline"
     >
       Skip to results
-    </button>
+    </Button>
   );
 }
