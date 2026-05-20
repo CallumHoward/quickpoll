@@ -1,5 +1,6 @@
 import type { PollOption } from "@/lib/poll-types";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Label } from "@/components/ui/label";
 
 type Props = {
   options: Array<PollOption>;
@@ -23,23 +24,18 @@ export function PollOptions({
       {options.map((option) => {
         const inputId = `opt-${option.id}`;
         return (
-          <div key={option.id} className="flex items-center gap-3">
+          <Label
+            key={option.id}
+            htmlFor={inputId}
+            className="gap-3 text-base font-normal"
+          >
             <RadioGroupItem
               id={inputId}
               value={option.id}
               disabled={disabled}
-              aria-label={option.text}
             />
-            <span
-              aria-hidden="true"
-              className="cursor-pointer text-base"
-              onClick={() => {
-                if (!disabled) onSelect(option.id);
-              }}
-            >
-              {option.text}
-            </span>
-          </div>
+            {option.text}
+          </Label>
         );
       })}
     </RadioGroup>
