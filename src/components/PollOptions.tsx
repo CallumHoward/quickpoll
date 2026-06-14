@@ -1,6 +1,7 @@
 import type { PollOption } from "@/lib/poll-types";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
+import { cn } from "@/lib/utils";
 
 type Props = {
   options: Array<PollOption>;
@@ -27,7 +28,10 @@ export function PollOptions({
           <Label
             key={option.id}
             htmlFor={inputId}
-            className="gap-3 text-base font-normal"
+            className={cn(
+              "gap-3 text-base font-normal",
+              disabled && "cursor-not-allowed opacity-50",
+            )}
           >
             <RadioGroupItem
               id={inputId}

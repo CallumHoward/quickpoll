@@ -12,9 +12,10 @@ export function SkipToResultsLink({ onSkip }: Props) {
   if (!show) return null;
   return (
     <Button
+      type="button"
       variant="link"
       onClick={onSkip}
-      className="self-start px-0 text-muted-foreground underline hover:text-foreground hover:no-underline"
+      className="self-start px-0 text-muted-foreground underline hover:text-foreground"
     >
       Skip to results
     </Button>
